@@ -1,6 +1,6 @@
 # 📄 PDF Chatbot — Hybrid RAG-Powered Document Q&A
 
-[![Streamlit App]([https://share.streamlit.io/](https://pdf-chatbot-5actsvrxg9qubcjkvgt73p.streamlit.app/))
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://pdf-chatbot-5actsvrxg9qubcjkvgt73p.streamlit.app/))
 
 Ask questions about any PDF and get precise, grounded answers — no hallucinations, no guesswork. Built on a robust **Retrieval-Augmented Generation (RAG)** architecture with a smart **Hybrid AI Engine** allowing you to choose between cloud-based supercomputers or 100% private local execution.
 
