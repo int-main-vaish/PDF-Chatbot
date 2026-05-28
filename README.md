@@ -1,6 +1,6 @@
 # 📄 PDF Chatbot — Hybrid RAG-Powered Document Q&A
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/)
+[![Streamlit App]([https://share.streamlit.io/](https://pdf-chatbot-5actsvrxg9qubcjkvgt73p.streamlit.app/))
 
 Ask questions about any PDF and get precise, grounded answers — no hallucinations, no guesswork. Built on a robust **Retrieval-Augmented Generation (RAG)** architecture with a smart **Hybrid AI Engine** allowing you to choose between cloud-based supercomputers or 100% private local execution.
 
@@ -52,7 +52,7 @@ pdf-chatbot/
 
 **1. Clone the repository and navigate to the project directory:**
 ```bash
-git clone https://github.com/your-username/pdf-chatbot.git
+git clone https://github.com/int-main-vaish/pdf-chatbot.git
 cd pdf-chatbot
 ```
 
@@ -132,6 +132,33 @@ python rag_pipeline.py path/to/document.pdf "What are the main conclusions?"
 ```
 
 ---
+## 🧠 What I Learned
+
+Building this project gave me hands-on experience with concepts that 
+go well beyond typical coursework:
+
+- **RAG Architecture** — Understood how Retrieval-Augmented Generation 
+  works end-to-end: from chunking documents to grounding LLM responses 
+  in retrieved context, eliminating hallucinations.
+
+- **Vector Embeddings & Semantic Search** — Learned how text is converted 
+  into high-dimensional vectors using `sentence-transformers`, and how 
+  FAISS performs millisecond-speed similarity search across thousands of chunks.
+
+- **LLM API Integration** — Integrated Google Gemini API with structured 
+  prompt engineering to ensure answers stay grounded strictly in document context.
+
+- **Modular Python Design** — Structured the project into clean, 
+  single-responsibility modules (`pdf_processor`, `vector_store`, `llm`, 
+  `rag_pipeline`) following real-world software engineering practices.
+
+- **Streamlit for AI Apps** — Built and deployed an interactive web UI 
+  with file upload, chat history, and real-time streaming responses 
+  without any frontend/JavaScript knowledge.
+
+- **Prompt Engineering** — Designed prompts that instruct the LLM to 
+  answer only from provided context and gracefully handle out-of-scope 
+  questions instead of hallucinating.
 
 ## 🛡️ License
 
