@@ -1,188 +1,138 @@
-# 📄 PDF Chatbot — RAG-Powered Document Q&A
+# 📄 PDF Chatbot — Hybrid RAG-Powered Document Q&A
 
-Ask questions about any PDF and get precise, grounded answers — no hallucinations, no guesswork. Built on a **Retrieval-Augmented Generation (RAG)** architecture using FAISS vector search and Google Gemini.
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/)
 
----
-
-## What It Does
-
-Upload a PDF (research paper, contract, manual, report) and chat with it in plain English. The system finds the most relevant passages from your document and feeds them to Gemini, which generates an answer grounded strictly in that content.
-
-**Key behaviour:** if the answer isn't in the PDF, the bot says so instead of making something up.
+Ask questions about any PDF and get precise, grounded answers — no hallucinations, no guesswork. Built on a robust **Retrieval-Augmented Generation (RAG)** architecture with a smart **Hybrid AI Engine** allowing you to choose between cloud-based supercomputers or 100% private local execution.
 
 ---
 
-## Tech Stack
+## 🚀 Key Features
+
+* **🧠 Hybrid AI Brains**:
+  * **Google Gemini (Cloud)**: Lightning-fast, high-performance reasoning powered by the advanced `gemini-2.5-flash` model.
+  * **Ollama (Local/Offline)**: 100% private, 100% free, and completely offline execution using open-source models (like `llama3.2:1b` or `gemma2:2b`).
+* **🔒 Privacy Gate & Cloud Friendly**: Perfect for hosting! The host's private Gemini API keys are never exposed. When running in Gemini mode, users safely input their own keys in the sidebar password box (never saved or logged on the server).
+* **🖥️ Hardware & Memory Aware**: Auto-detects your local Ollama connection on `localhost:11434` and dynamically tracks system RAM allocations. If a model is too heavy for your computer's RAM, it alerts you and guides you to pull a lighter model (like Meta's 1B Llama model).
+* **📚 Grounded Context Verification**: The chatbot retrieves the exact matching segments from your PDF using **FAISS** vector search. If the answer cannot be found in the document, it will explicitly tell you rather than making up answers.
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
-| **PDF parsing** | `PyMuPDF` (fitz) |
-| **Text chunking** | Custom sliding-window splitter (`pdf_processor.py`) |
-| **Embeddings** | `sentence-transformers` — `all-MiniLM-L6-v2` |
-| **Vector search** | `FAISS` (Facebook AI Similarity Search) |
-| **LLM** | Google Gemini 1.5 Flash via `google-generativeai` |
-| **Web UI** | `Streamlit` |
+| **PDF Parsing** | `PyMuPDF` (fitz) |
+| **Text Chunking** | Custom sliding-window splitter (`pdf_processor.py`) |
+| **Embeddings** | `sentence-transformers` — `all-MiniLM-L6-v2` (100% local, runs offline) |
+| **Vector Search** | `FAISS` (Facebook AI Similarity Search) |
+| **Cloud LLM** | Google Gemini 2.5 Flash via `google-generativeai` |
+| **Local LLM** | Ollama API (`localhost:11434`) |
+| **Web UI** | `Streamlit` with a custom-styled dark theme |
 | **Language** | Python 3.9+ |
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
-```
+```text
 pdf-chatbot/
-├── app.py               # Streamlit web interface
+├── app.py               # Streamlit web interface with setup wizard
 ├── rag_pipeline.py      # End-to-end pipeline (PDF → answer)
-├── pdf_processor.py     # PDF text extraction & chunking
-├── vector_store.py      # FAISS index: build & query
-├── llm.py               # Gemini API integration
+├── pdf_processor.py     # PDF text extraction & sliding-window chunking
+├── vector_store.py      # FAISS index builder & query retrieval
+├── llm.py               # Gemini & Ollama integration layer
 ├── requirements.txt     # Python dependencies
+├── .gitignore           # Git ignore list
 └── README.md
 ```
 
 ---
 
-## Installation
+## 📥 Installation
 
-**1. Clone the repo and create a virtual environment:**
+**1. Clone the repository and navigate to the project directory:**
 ```bash
-git clone https://github.com/yourname/pdf-chatbot.git
+git clone https://github.com/your-username/pdf-chatbot.git
 cd pdf-chatbot
-python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
 ```
 
-**2. Install dependencies:**
+**2. Create and activate a Python virtual environment:**
+```bash
+python -m venv venv
+# On Windows (PowerShell):
+venv\Scripts\Activate.ps1
+# On Linux/macOS:
+source venv/bin/activate
+```
+
+**3. Install the dependencies:**
 ```bash
 pip install -r requirements.txt
 ```
 
-**3. Set your Gemini API key:**
-```bash
-export GEMINI_API_KEY="your_api_key_here"
-# Windows PowerShell:
-# $env:GEMINI_API_KEY = "your_api_key_here"
-```
+---
 
-Get a free key at [Google AI Studio](https://aistudio.google.com/app/apikey).
+## 🤖 Configuring Your AI Brain
+
+When you first upload a document, the application will walk you through a setup wizard to choose your AI engine:
+
+### Option A: Local Ollama (100% Free & Offline)
+1. Download and install Ollama from [ollama.com](https://ollama.com).
+2. Open your terminal and download a lightweight model optimized for your RAM (e.g., Llama 3.2 1B):
+   ```bash
+   ollama pull llama3.2:1b
+   ```
+3. Run the Streamlit app. The wizard will automatically detect Ollama and let you select `llama3.2:1b` from the dropdown.
+
+### Option B: Google Gemini (Cloud Reasoning)
+1. Get a free API Key from [Google AI Studio](https://aistudio.google.com/app/apikey).
+2. Start the Streamlit app, choose **Google Gemini** as your brain, and enter your copied key into the sidebar password field.
 
 ---
 
-## How to Run
+## 🚀 Running the App
 
-### Option A — Streamlit Web App (recommended)
+### 1. Launch the Streamlit Web UI (Recommended)
 ```bash
 streamlit run app.py
 ```
-Then open `http://localhost:8501` in your browser. Upload a PDF from the sidebar and start chatting.
+Open `http://localhost:8501` in your browser. Upload your PDF, complete the AI Brain wizard, and start chatting!
 
-### Option B — Command Line (single question)
+### 2. Run via Command Line (Single Query testing)
+You can run a quick command line pipeline to query a local PDF:
 ```bash
 python rag_pipeline.py path/to/document.pdf "What are the main conclusions?"
 ```
 
-### Option C — Python API (embed in your own code)
-```python
-from rag_pipeline import process_and_answer
+---
 
-answer = process_and_answer(
-    pdf_path="report.pdf",
-    question="What were the quarterly revenue figures?",
-    top_k=4,       # chunks retrieved; increase for complex questions
-    verbose=True,  # print progress steps
-)
-print(answer)
+## 🧩 Architecture
+
+```text
+       PDF File
+          │
+          ▼
+   [pdf_processor.py] ──> Extract raw text → split into overlapping chunks
+          │
+          ▼
+   [vector_store.py]  ──> Embed chunks locally with sentence-transformers
+          │               Store in FAISS vector database index
+          ▼  
+   [User Question]   ──> (Auto-Embedded) Cosine similarity search → top-K chunks
+          │
+          ▼
+        [llm.py]     ──> Auto-route context chunks & prompt to chosen brain:
+       /        \
+      ▼          ▼
+  [Ollama]    [Gemini]
+ (Local AI)  (Cloud API)
+      \          /
+       ▼        ▼
+   Grounded, Hallucination-Free Answer
 ```
 
 ---
 
-## Requirements
-
-Create a `requirements.txt` with:
-```
-streamlit
-pymupdf
-sentence-transformers
-faiss-cpu
-google-generativeai
-numpy
-```
-
----
-
-## Example Use Cases
-
-**Research papers**
-> *"What methodology did the authors use?"*
-> *"Summarise the limitations section."*
-> *"What datasets were used for evaluation?"*
-
-**Legal contracts**
-> *"What are the termination clauses?"*
-> *"Is there a non-compete agreement?"*
-> *"What are the payment terms?"*
-
-**Financial reports**
-> *"What was the net revenue in Q3?"*
-> *"List the key risk factors mentioned."*
-> *"What did the CEO say about growth strategy?"*
-
-**Technical manuals**
-> *"How do I reset the device to factory settings?"*
-> *"What are the safety warnings for installation?"*
-
-**Academic textbooks**
-> *"Explain the concept introduced in chapter 3."*
-> *"What are the key differences between X and Y?"*
-
----
-
-## How It Works (Architecture)
-
-```
-PDF File
-   │
-   ▼
-[pdf_processor.py]
-   Extract raw text → split into overlapping chunks
-   │
-   ▼
-[vector_store.py]
-   Embed chunks with sentence-transformers
-   Store in FAISS index
-   │
-   ▼  ◄── User question (also embedded)
-[vector_store.py]
-   Cosine similarity search → top-K relevant chunks
-   │
-   ▼
-[llm.py]
-   Build prompt: context chunks + question
-   Call Gemini API
-   │
-   ▼
-Answer (grounded in PDF content)
-```
-
----
-
-## Configuration
-
-| Parameter | Location | Default | Description |
-|---|---|---|---|
-| `top_k` | `rag_pipeline.py`, `app.py` | `4` | Chunks retrieved per query |
-| `model_name` | `llm.py` | `gemini-1.5-flash` | Swap for `gemini-1.5-pro` for harder tasks |
-| Chunk size / overlap | `pdf_processor.py` | varies | Tune for document type |
-
----
-
-## Limitations
-
-- Scanned/image-only PDFs are not supported (no OCR). Use a tool like `ocrmypdf` to pre-process them.
-- Very large PDFs (500+ pages) may take longer to index on first upload.
-- Answers are limited to what is explicitly stated in the PDF — the model will not infer beyond the provided context.
-
----
-
-## License
+## 🛡️ License
 
 MIT License. See `LICENSE` for details.
